@@ -1,0 +1,12 @@
+const TJ = require("./core.cjs"), fs = require("fs");
+const items = JSON.parse(fs.readFileSync(__dirname + "/items.json")), store = JSON.parse(fs.readFileSync(__dirname + "/store.json"));
+const list = fs.readFileSync(process.argv[2], "utf8");
+const m = TJ.createMatcher(items, store.secs);
+const res = TJ.parseList(list).flatMap(l => m.matchLine(l));
+for (const r of res) console.log(r.line.slice(0,34).padEnd(34), "→", (r.sec < 0 ? "??" : store.secs[r.sec]).slice(0, 30).padEnd(30), "|", r.name.slice(0, 44), "k" + r.kind + (r.unsure ? " unsure" : ""));
+let t = Date.now();
+const router = TJ.createRouter(store);
+const rt = router.route(res.filter(r => r.sec >= 0).map(r => r.sec));
+console.log("ms", Date.now() - t, "stops", rt.order.length, "meters", rt.meters.toFixed(0));
+console.log(rt.order.map(s => store.secs[s].slice(0, 16)).join(" > "));
+console.log(rt.legs.map(l => l.length).join(","));
