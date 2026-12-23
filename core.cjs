@@ -75,7 +75,7 @@
   // ---------------------------------------------------------------- matching
 
   const KIND_SCORE = { 0: 1.0, 3: 1.0, 1: 0.8, 2: 0.5, 4: -0.3, 5: 0.6, "-1": -1.5 };
-  const SEC_NOISE = new Set(["cooler", "shelving", "rack", "island", "endcap", "area", "wall", "not", "filmed", "close", "up", "above", "front", "window", "floor", "display", "centre", "table", "crate", "peg", "seasonal", "holiday", "new", "item", "shelf", "stable"]);
+  const SEC_NOISE = new Set(["cooler", "shelving", "rack", "island", "endcap", "area", "wall", "not", "filmed", "close", "up", "above", "front", "window", "floor", "display", "center", "table", "crate", "peg", "seasonal", "holiday", "new", "item", "shelf", "stable"]);
 
   // Everyday words for a section that its name on the map does not use.
   const SEC_WORDS = {
@@ -83,7 +83,7 @@
     "Fresh chicken": "chicken",
     "Bagged salad": "greens lettuce arugula kale",
     "Fresh vegetable": "veggies vegetables mushrooms herbs",
-    "Centre produce": "fruit produce potatoes",
+    "Center produce": "fruit produce potatoes",
     "Dairy cooler": "cream creamer",
     "Cheese cooler": "cheeses",
     "Beef cooler": "steak",
@@ -325,7 +325,7 @@
     }
 
     /* Order the sections for the shortest walk from the entrance to the registers.
-       Returns the visiting order, the walked line for each leg, and the length in metres. */
+       Returns the visiting order, the walked line for each leg, and the length in meters. */
     function route(secList) {
       const stops = [...new Set(secList)].filter(s => secFixture[s]);
       const nodes = [{ cells: [cellOf(...store.entrance)] }]

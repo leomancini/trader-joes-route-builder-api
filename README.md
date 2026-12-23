@@ -19,7 +19,7 @@ curl --data-binary @list.txt -H 'Content-Type: text/plain' \
 The reply is the same lines in walking order, as plain text. Add `?format=sections` to group them under section names, or `?format=json` for each line with its section:
 
 ```json
-{"store":"Long Island City (565)","items":[{"position":1,"item":"bananas","section":"Centre produce tables"}]}
+{"store":"Long Island City (565)","items":[{"position":1,"item":"bananas","section":"Center produce tables"}]}
 ```
 
 Lists are limited to 200 lines. Pushing to `main` deploys to the server through GitHub Actions.
