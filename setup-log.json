@@ -1,0 +1,10 @@
+{
+  "service_id": "trader-joes-route-builder-api",
+  "service_name": "Trader Joe's Route Builder API",
+  "domain": "https://trader-joes-route-builder-api.noshado.ws",
+  "host": "localhost",
+  "port": "3142",
+  "author": "leo",
+  "anthropic": false,
+  "created_on": "Wed Dec 23 12:40:38 AM EST 2026"
+}
